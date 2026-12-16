@@ -1,0 +1,33 @@
+# QShield
+
+> Post-quantum hybrid TLS readiness monitor, static AST crypto audit, and offline policy simulator for Node.js, Next.js 16, Express 5, and Cloudflare Workers.
+
+## Agent quickstart
+
+Always pass `--format json` for machine-readable output and preview `init`/`eject` with `--dry-run` before `--apply`. Never add `qshield` to `package.json` or modify lockfiles unless requested.
+
+```sh
+npx qshield@latest doctor --format json
+npx qshield@latest audit --format json
+npx qshield@latest init --target <app-dir> --dry-run --format json
+npx qshield@latest init --target <app-dir> --apply --format json
+```
+
+## Supported `init` targets
+
+- **Next.js 16 (`app/` or `src/app/`)**: creates `instrumentation.js` or `src/instrumentation.js`. No further code edits needed.
+- **Express 5 (`app.js` exporting `app` without `.listen()`)**: creates `qshield-server.mjs`. Wire `import { server } from "./qshield-server.mjs"` in the separate launcher.
+- **Cloudflare Worker (`wrangler.toml`, `wrangler.jsonc`, or `wrangler.json`)**: creates `qshield-worker.mjs`. Call `observe(request)` in the Worker fetch handler.
+
+## Safety rules
+
+- Do not enable live traffic denial; QShield operates in `observe` (monitor-only) mode.
+- Keep `.qshield-journal`, `.qshield-stage`, and `.qshield-lock` out of version control.
+- To remove generated files cleanly, run `npx qshield@latest eject --target <app-dir> --apply --format json`.
+
+## Exit codes
+
+- `0`: success
+- `1`: unmet offline check or audit `--fail-on review` finding
+- `2`: invalid options, invalid config/snapshot, or unsupported layout
+- `3`: I/O or transaction journal conflict
