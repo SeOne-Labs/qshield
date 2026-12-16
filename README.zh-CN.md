@@ -84,6 +84,6 @@ QShield 不会修改 TLS 配置，也不会阻断流量。仅凭运行时支持�
 
 ## 反馈
 
-欢迎使用合成示例在 [Issues](https://github.com/ONDev-Labs/qshield/issues/new/choose) 中提交改进建议。敏感安全发现请勿公开提交，请遵循 [安全策略](SECURITY.md)。
+欢迎使用合成示例在 [Issues](https://github.com/SeOne-Labs/qshield/issues/new/choose) 中提交改进建议。敏感安全发现请勿公开提交，请遵循 [安全策略](SECURITY.md)。
 
 QShield 名称及视觉标识归本项目所有，请勿暗示官方关联或背书。
