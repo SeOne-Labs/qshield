@@ -1,0 +1,24 @@
+name: Product feedback
+description: Suggest an improvement or report a documentation issue.
+body:
+  - type: markdown
+    attributes:
+      value: "Public issue. Use synthetic data only. For security concerns, see [SECURITY.md](https://github.com/QuantShield/qshield/blob/main/SECURITY.md)."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation
+        - Report interpretation
+        - Framework support
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would help you?
+      description: Describe your use case and the change you would like.
+    validations:
+      required: true

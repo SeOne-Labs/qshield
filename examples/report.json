@@ -1,0 +1,8 @@
+{
+ "schemaVersion":1,"windowStart":"2026-12-16T01:00:00Z","windowEnd":"2026-12-16T01:15:00Z",
+ "scope":"partial","simulated":true,
+ "rows":[
+ {"ruleId":"admin","hop":"client-edge","source":"fixture","hybrid":970,"classical":20,"unknown":10},
+ {"ruleId":"admin","hop":"edge-origin","source":"fixture","hybrid":0,"classical":0,"unknown":1000}
+ ]
+}
