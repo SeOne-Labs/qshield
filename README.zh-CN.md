@@ -9,7 +9,7 @@
 
 QShield 帮助 Web 团队识别哪些连接已具备后量子混合密钥交换证据，哪些连接仍需要补充观测数据。
 
-**公开测试版 (`0.5.0-beta.1`)** &middot; 仅监控模式 (*monitor-only*) &middot; Apache-2.0
+**公开测试版 (`0.5.0-beta.2`)** &middot; 仅监控模式 (*monitor-only*) &middot; Apache-2.0
 
 ## 安装
 
@@ -49,7 +49,7 @@ npx qshield rehearse --config examples/qshield.config.json
 
 ## 框架集成（预览与应用）
 
-QShield 支持针对指定 **Next.js 16**（`app/` 与 `src/app/`）和 **Express 5**（ESM 与 CommonJS）项目结构的最小化、可回滚集成。应用前请先预览变更：
+QShield 支持针对指定 **Next.js 16**（`app/` 与 `src/app/`）、**Express 5**（ESM 与 CommonJS）以及 **Cloudflare Worker**（`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`）项目结构的最小化、可回滚集成。应用前请先预览变更：
 
 ```sh
 # 仅预览，不修改文件

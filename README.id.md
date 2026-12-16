@@ -9,7 +9,7 @@
 
 QShield membantu tim web memeriksa di mana bukti pertukaran kunci hibrida pasca-kuantum sudah tersedia dan di mana pengukuran masih diperlukan.
 
-**Beta publik (`0.5.0-beta.1`)** &middot; Hanya mode pantau (*monitor-only*) &middot; Apache-2.0
+**Beta publik (`0.5.0-beta.2`)** &middot; Hanya mode pantau (*monitor-only*) &middot; Apache-2.0
 
 ## Instalasi
 
@@ -49,7 +49,7 @@ Semua perintah mendukung `--format text` atau `--format json`.
 
 ## Integrasi framework (Pratinjau & Terapkan)
 
-QShield mendukung integrasi minimal yang dapat dibatalkan untuk tata letak **Next.js 16** (`app/` dan `src/app/`) serta **Express 5** (ESM dan CommonJS) tertentu. Selalu pratinjau sebelum menerapkan:
+QShield mendukung integrasi minimal yang dapat dibatalkan untuk proyek **Next.js 16** (`app/` dan `src/app/`), **Express 5** (ESM dan CommonJS), serta **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) tertentu. Selalu pratinjau sebelum menerapkan:
 
 ```sh
 # Pratinjau tanpa mengubah berkas

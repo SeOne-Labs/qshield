@@ -9,7 +9,7 @@
 
 QShield helps web teams find where they have evidence of hybrid post-quantum key exchange and where they still need measurements.
 
-**Public beta (`0.5.0-beta.1`)** &middot; Monitor-only &middot; Apache-2.0
+**Public beta (`0.5.0-beta.2`)** &middot; Monitor-only &middot; Apache-2.0
 
 ## Installation
 
@@ -49,7 +49,7 @@ All commands accept `--format text` or `--format json`.
 
 ## Framework integration (Preview & Apply)
 
-QShield supports minimal, reversible integration for selected **Next.js 16** (`app/` and `src/app/`) and **Express 5** (ESM and CommonJS) layouts. Preview changes before applying:
+QShield supports minimal, reversible integration for selected **Next.js 16** (`app/` and `src/app/`), **Express 5** (ESM and CommonJS), and **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) projects. Preview changes before applying:
 
 ```sh
 # Preview without modifying files
