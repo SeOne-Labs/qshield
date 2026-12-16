@@ -86,6 +86,6 @@ QShield tidak mengubah pengaturan TLS atau memblokir trafik. Dukungan algoritma 
 
 ## Masukan
 
-Gunakan [Issues](https://github.com/QuantShield/qshield/issues/new/choose) untuk masukan umum dengan data sintetis. Untuk temuan sensitif, ikuti [kebijakan keamanan](SECURITY.md).
+Gunakan [Issues](https://github.com/ONDev-Labs/qshield/issues/new/choose) untuk masukan umum dengan data sintetis. Untuk temuan sensitif, ikuti [kebijakan keamanan](SECURITY.md).
 
 Nama dan aset visual QShield mengidentifikasi proyek ini. Harap hindari penggunaan yang menyiratkan afiliasi atau dukungan resmi.

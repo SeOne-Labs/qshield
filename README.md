@@ -84,6 +84,6 @@ QShield does not change TLS settings or block traffic. Runtime capability alone 
 
 ## Feedback
 
-[Suggest an improvement](https://github.com/QuantShield/qshield/issues/new/choose) using synthetic examples. Keep sensitive findings out of public issues and follow the [security policy](SECURITY.md).
+[Suggest an improvement](https://github.com/ONDev-Labs/qshield/issues/new/choose) using synthetic examples. Keep sensitive findings out of public issues and follow the [security policy](SECURITY.md).
 
 The QShield name and artwork identify this project. Please avoid implying official affiliation or endorsement.
