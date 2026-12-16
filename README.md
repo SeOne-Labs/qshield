@@ -5,11 +5,63 @@
 
 # Review hybrid TLS one connection at a time
 
-[Indonesia](README.id.md) &middot; [Example report](REPORT.md) &middot; [Roadmap](ROADMAP.md) &middot; [Security](SECURITY.md)
+**English** &middot; [Indonesia](README.id.md) &middot; [中文](README.zh-CN.md) &middot; [Example report](REPORT.md) &middot; [Roadmap](ROADMAP.md) &middot; [Security](SECURITY.md)
 
-QShield helps web teams find where they have evidence of hybrid key exchange and where they still need measurements.
+QShield helps web teams find where they have evidence of hybrid post-quantum key exchange and where they still need measurements.
 
-**Private beta.** This public repository contains guides, synthetic data and a place for feedback. The implementation is private. No package is available for public installation.
+**Public beta (`0.5.0-beta.1`)** &middot; Monitor-only &middot; Apache-2.0
+
+## Installation
+
+Requires **Node.js 24.18.0+** or **26.14.0+**.
+
+```sh
+npm install qshield@beta
+```
+
+Or run directly with `npx`:
+
+```sh
+npx qshield@beta doctor
+```
+
+## Quick start
+
+Check runtime capability, inspect JavaScript/TypeScript cryptographic usage, and evaluate synthetic snapshots offline:
+
+```sh
+# Check runtime WebCrypto support for ML-KEM-768
+npx qshield doctor
+
+# Static AST audit of cryptographic calls (does not execute project code)
+npx qshield audit --format json
+
+# Validate configuration and format a saved snapshot
+npx qshield validate --input examples/qshield.config.json
+npx qshield report --input examples/report.json
+
+# Simulate policy decisions and rehearse rules offline
+npx qshield simulate --config examples/qshield.config.json --input examples/request.json
+npx qshield rehearse --config examples/qshield.config.json
+```
+
+All commands accept `--format text` or `--format json`.
+
+## Framework integration (Preview & Apply)
+
+QShield supports minimal, reversible integration for selected **Next.js 16** (`app/` and `src/app/`) and **Express 5** (ESM and CommonJS) layouts. Preview changes before applying:
+
+```sh
+# Preview without modifying files
+npx qshield init --target apps/web --dry-run
+
+# Apply integration
+npx qshield init --target apps/web --apply
+
+# Remove generated integration files before uninstalling
+npx qshield eject --target apps/web --dry-run
+npx qshield eject --target apps/web --apply
+```
 
 ## A request through a CDN
 
@@ -24,9 +76,9 @@ In this synthetic sample, 30 observations fail an edge-only hybrid requirement. 
 
 ## What the beta does
 
-- Checks runtime support for ML-KEM-768 and inventories selected cryptographic calls in JavaScript and TypeScript.
-- Supports monitoring in selected Next.js 16 and Express 5 layouts.
-- Simulates policy decisions offline. The effective action remains observe.
+- Checks runtime support for ML-KEM-768 (`doctor`) and inventories selected cryptographic calls in JavaScript and TypeScript (`audit`).
+- Supports monitoring in selected Next.js 16 and Express 5 layouts (`init` / `eject`).
+- Simulates policy decisions offline (`simulate` / `rehearse`). The effective action remains `observe`.
 
 QShield does not change TLS settings or block traffic. Runtime capability alone cannot establish which group a connection negotiated.
 
