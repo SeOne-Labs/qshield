@@ -1,6 +1,6 @@
 # QShield
 
-> Post-quantum hybrid TLS readiness monitor, static AST crypto audit, and offline policy simulator for Node.js, Next.js 16, Express 5, and Cloudflare Workers.
+> Post-quantum hybrid TLS readiness monitor, static AST crypto audit, and offline policy simulator for Node.js, Next.js 15/16, Express 4/5, and Cloudflare Workers.
 
 ## Agent quickstart
 
@@ -15,8 +15,8 @@ npx qshield@latest init --target <app-dir> --apply --format json
 
 ## Supported `init` targets
 
-- **Next.js 16 (`app/` or `src/app/`)**: creates `instrumentation.js` or `src/instrumentation.js`. No further code edits needed.
-- **Express 5 (`app.js` exporting `app` without `.listen()`)**: creates `qshield-server.mjs`. Wire `import { server } from "./qshield-server.mjs"` in the separate launcher.
+- **Next.js 15 / 16 (`app/` or `src/app/`)**: creates `instrumentation.js` or `src/instrumentation.js`. No further code edits needed.
+- **Express 4 / 5 (`app.js` exporting `app` without `.listen()`)**: creates `qshield-server.mjs`. Wire `import { server } from "./qshield-server.mjs"` in the separate launcher.
 - **Cloudflare Worker (`wrangler.toml`, `wrangler.jsonc`, or `wrangler.json`)**: creates `qshield-worker.mjs`. Call `observe(request)` in the Worker fetch handler.
 
 ## Safety rules

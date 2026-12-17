@@ -1,6 +1,6 @@
 ---
 name: qshield
-description: Inspect post-quantum hybrid TLS readiness and safely inject QShield monitor hooks into Node.js, Next.js 16, Express 5, or Cloudflare Worker projects.
+description: Inspect post-quantum hybrid TLS readiness and safely inject QShield monitor hooks into Node.js, Next.js 15/16, Express 4/5, or Cloudflare Worker projects.
 ---
 
 # QShield Agent Skill
@@ -31,8 +31,8 @@ npx qshield@latest audit --format json
 In a monorepo (e.g., `apps/web`), pass `--target apps/web`. In a single-app repo, pass `--target .`.
 
 Supported layouts:
-- **Next.js 16** (`app/` or `src/app/`, no existing `instrumentation.*`) -> creates `instrumentation.js` or `src/instrumentation.js` (auto-loaded by Next.js 16).
-- **Express 5** (`app.js` exporting `app` without `listen`) -> creates `qshield-server.mjs`. Update the separate server launcher to import `{ server } from "./qshield-server.mjs"`.
+- **Next.js 15 / 16** (`app/` or `src/app/`, no existing `instrumentation.*`) -> creates `instrumentation.js` or `src/instrumentation.js` (auto-loaded by Next.js).
+- **Express 4 / 5** (`app.js` exporting `app` without `listen`) -> creates `qshield-server.mjs`. Update the separate server launcher to import `{ server } from "./qshield-server.mjs"`.
 - **Cloudflare Worker** (`wrangler.toml`, `wrangler.jsonc`, or `wrangler.json`) -> creates `qshield-worker.mjs`. Call `observe(request)` inside the `fetch` handler.
 
 ### 3. Preview, apply, and verify
