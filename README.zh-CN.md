@@ -5,24 +5,31 @@
 
 # 逐连接检查混合 TLS
 
-[English](README.md) &middot; [Indonesia](README.id.md) &middot; **中文** &middot; [示例报告](REPORT.md) &middot; [路线图](ROADMAP.md) &middot; [安全策略](SECURITY.md)
+[![npm version](https://img.shields.io/npm/v/qshield?color=00EBC4&label=npm)](https://www.npmjs.com/package/qshield)
+[![npm total downloads](https://img.shields.io/npm/dt/qshield?label=downloads)](https://www.npmjs.com/package/qshield)
+[![npm monthly downloads](https://img.shields.io/npm/dm/qshield?label=monthly)](https://www.npmjs.com/package/qshield)
+[![GitHub stars](https://img.shields.io/github/stars/SeOne-Labs/qshield?style=flat)](https://github.com/SeOne-Labs/qshield/stargazers)
+[![GitHub release](https://img.shields.io/github/v/release/SeOne-Labs/qshield)](https://github.com/SeOne-Labs/qshield/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/SeOne-Labs/qshield/releases)
+
+[English](README.md) &middot; [Indonesia](README.id.md) &middot; **中文** &middot; [AI Agent (`llms.txt`)](llms.txt) &middot; [Skill (`SKILL.md`)](skills/qshield/SKILL.md) &middot; [示例报告](REPORT.md) &middot; [路线图](ROADMAP.md) &middot; [安全策略](SECURITY.md)
 
 QShield 帮助 Web 团队识别哪些连接已具备后量子混合密钥交换证据，哪些连接仍需要补充观测数据。
 
-**公开测试版 (`0.5.0-beta.2`)** &middot; 仅监控模式 (*monitor-only*) &middot; Apache-2.0
+**稳定版 (`v1.0.0`)** &middot; 仅监控模式 (*monitor-only*) &middot; Apache-2.0
 
 ## 安装
 
 需要 **Node.js 24.18.0+** 或 **26.14.0+**。
 
 ```sh
-npm install qshield@beta
+npm install qshield
 ```
 
 也可以通过 `npx` 直接运行：
 
 ```sh
-npx qshield@beta doctor
+npx qshield doctor
 ```
 
 ## 快速开始
@@ -49,7 +56,7 @@ npx qshield rehearse --config examples/qshield.config.json
 
 ## 框架集成（预览与应用）
 
-QShield 支持针对指定 **Next.js 16**（`app/` 与 `src/app/`）、**Express 5**（ESM 与 CommonJS）以及 **Cloudflare Worker**（`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`）项目结构的最小化、可回滚集成。应用前请先预览变更：
+QShield 支持针对指定 **Next.js 15 / 16**（`app/` 与 `src/app/`）、**Express 4 / 5**（ESM 与 CommonJS）、**Fastify 4 / 5**（ESM）、**Hono 4**（ESM）以及 **Cloudflare Worker**（`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`）项目结构的最小化、可回滚集成。应用前请先预览变更：
 
 ```sh
 # 仅预览，不修改文件
@@ -74,10 +81,10 @@ npx qshield eject --target apps/web --apply
 
 [查看详细数值说明](REPORT.md) 或 [查看示例 JSON](examples/report.json)。
 
-## 测试版功能与边界
+## 功能与边界
 
 - 检查 ML-KEM-768 运行时支持（`doctor`）并盘点 JavaScript/TypeScript 中的加密调用（`audit`）。
-- 支持在指定 Next.js 16 与 Express 5 结构中进行监控集成（`init` / `eject`）。
+- 支持在指定 Next.js 15/16、Express 4/5、Fastify 4/5、Hono 4 与 Cloudflare Worker 结构中进行监控集成（`init` / `eject`）。
 - 离线模拟策略决策（`simulate` / `rehearse`），有效动作始终保持 `observe`。
 
 QShield 不会修改 TLS 配置，也不会阻断流量。仅凭运行时支持能力无法证明实际连接协商了哪种密钥交换组。

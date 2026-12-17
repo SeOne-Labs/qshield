@@ -5,24 +5,31 @@
 
 # Tinjau TLS hibrida per koneksi
 
-[English](README.md) &middot; **Indonesia** &middot; [中文](README.zh-CN.md) &middot; [Contoh laporan](REPORT.md) &middot; [Peta jalan](ROADMAP.md) &middot; [Keamanan](SECURITY.md)
+[![npm version](https://img.shields.io/npm/v/qshield?color=00EBC4&label=npm)](https://www.npmjs.com/package/qshield)
+[![npm total downloads](https://img.shields.io/npm/dt/qshield?label=downloads)](https://www.npmjs.com/package/qshield)
+[![npm monthly downloads](https://img.shields.io/npm/dm/qshield?label=monthly)](https://www.npmjs.com/package/qshield)
+[![GitHub stars](https://img.shields.io/github/stars/SeOne-Labs/qshield?style=flat)](https://github.com/SeOne-Labs/qshield/stargazers)
+[![GitHub release](https://img.shields.io/github/v/release/SeOne-Labs/qshield)](https://github.com/SeOne-Labs/qshield/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/SeOne-Labs/qshield/releases)
+
+[English](README.md) &middot; **Indonesia** &middot; [中文](README.zh-CN.md) &middot; [AI Agent (`llms.txt`)](llms.txt) &middot; [Skill (`SKILL.md`)](skills/qshield/SKILL.md) &middot; [Contoh laporan](REPORT.md) &middot; [Peta jalan](ROADMAP.md) &middot; [Keamanan](SECURITY.md)
 
 QShield membantu tim web memeriksa di mana bukti pertukaran kunci hibrida pasca-kuantum sudah tersedia dan di mana pengukuran masih diperlukan.
 
-**Beta publik (`0.5.0-beta.2`)** &middot; Hanya mode pantau (*monitor-only*) &middot; Apache-2.0
+**Stabil (`v1.0.0`)** &middot; Hanya mode pantau (*monitor-only*) &middot; Apache-2.0
 
 ## Instalasi
 
 Memerlukan **Node.js 24.18.0+** atau **26.14.0+**.
 
 ```sh
-npm install qshield@beta
+npm install qshield
 ```
 
 Atau jalankan langsung dengan `npx`:
 
 ```sh
-npx qshield@beta doctor
+npx qshield doctor
 ```
 
 ## Panduan cepat
@@ -49,7 +56,7 @@ Semua perintah mendukung `--format text` atau `--format json`.
 
 ## Integrasi framework (Pratinjau & Terapkan)
 
-QShield mendukung integrasi minimal yang dapat dibatalkan untuk proyek **Next.js 16** (`app/` dan `src/app/`), **Express 5** (ESM dan CommonJS), serta **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) tertentu. Selalu pratinjau sebelum menerapkan:
+QShield mendukung integrasi minimal yang dapat dibatalkan untuk proyek **Next.js 15 / 16** (`app/` dan `src/app/`), **Express 4 / 5** (ESM dan CommonJS), **Fastify 4 / 5** (ESM), **Hono 4** (ESM), serta **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) tertentu. Selalu pratinjau sebelum menerapkan:
 
 ```sh
 # Pratinjau tanpa mengubah berkas
@@ -76,10 +83,10 @@ Semua observasi antara CDN dan server asal masih berstatus **unknown**. Artinya,
 
 [Pelajari rincian angka](REPORT.md) atau [lihat contoh JSON](examples/report.json).
 
-## Batasan beta
+## Batasan & Cakupan
 
 - Memeriksa dukungan runtime ML-KEM-768 (`doctor`) dan menginventarisasi panggilan kriptografi di JavaScript/TypeScript (`audit`).
-- Mendukung pemantauan pada tata letak Next.js 16 dan Express 5 tertentu (`init` / `eject`).
+- Mendukung pemantauan pada tata letak Next.js 15/16, Express 4/5, Fastify 4/5, Hono 4, dan Cloudflare Worker tertentu (`init` / `eject`).
 - Mensimulasikan keputusan kebijakan secara offline (`simulate` / `rehearse`). Aksi efektif tetap `observe`.
 
 QShield tidak mengubah pengaturan TLS atau memblokir trafik. Dukungan algoritma pada runtime saja belum membuktikan algoritma yang digunakan koneksi.

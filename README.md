@@ -5,24 +5,31 @@
 
 # Review hybrid TLS one connection at a time
 
-**English** &middot; [Indonesia](README.id.md) &middot; [中文](README.zh-CN.md) &middot; [Example report](REPORT.md) &middot; [Roadmap](ROADMAP.md) &middot; [Security](SECURITY.md)
+[![npm version](https://img.shields.io/npm/v/qshield?color=00EBC4&label=npm)](https://www.npmjs.com/package/qshield)
+[![npm total downloads](https://img.shields.io/npm/dt/qshield?label=downloads)](https://www.npmjs.com/package/qshield)
+[![npm monthly downloads](https://img.shields.io/npm/dm/qshield?label=monthly)](https://www.npmjs.com/package/qshield)
+[![GitHub stars](https://img.shields.io/github/stars/SeOne-Labs/qshield?style=flat)](https://github.com/SeOne-Labs/qshield/stargazers)
+[![GitHub release](https://img.shields.io/github/v/release/SeOne-Labs/qshield)](https://github.com/SeOne-Labs/qshield/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/SeOne-Labs/qshield/releases)
+
+**English** &middot; [Indonesia](README.id.md) &middot; [中文](README.zh-CN.md) &middot; [AI Agent (`llms.txt`)](llms.txt) &middot; [Skill (`SKILL.md`)](skills/qshield/SKILL.md) &middot; [Example report](REPORT.md) &middot; [Roadmap](ROADMAP.md) &middot; [Security](SECURITY.md)
 
 QShield helps web teams find where they have evidence of hybrid post-quantum key exchange and where they still need measurements.
 
-**Public beta (`0.5.0-beta.2`)** &middot; Monitor-only &middot; Apache-2.0
+**Stable (`v1.0.0`)** &middot; Monitor-only &middot; Apache-2.0
 
 ## Installation
 
 Requires **Node.js 24.18.0+** or **26.14.0+**.
 
 ```sh
-npm install qshield@beta
+npm install qshield
 ```
 
 Or run directly with `npx`:
 
 ```sh
-npx qshield@beta doctor
+npx qshield doctor
 ```
 
 ## Quick start
@@ -49,7 +56,7 @@ All commands accept `--format text` or `--format json`.
 
 ## Framework integration (Preview & Apply)
 
-QShield supports minimal, reversible integration for selected **Next.js 16** (`app/` and `src/app/`), **Express 5** (ESM and CommonJS), and **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) projects. Preview changes before applying:
+QShield supports minimal, reversible integration for selected **Next.js 15 / 16** (`app/` and `src/app/`), **Express 4 / 5** (ESM and CommonJS), **Fastify 4 / 5** (ESM), **Hono 4** (ESM), and **Cloudflare Worker** (`wrangler.toml` / `wrangler.jsonc` / `wrangler.json`) projects. Preview changes before applying:
 
 ```sh
 # Preview without modifying files
@@ -74,10 +81,10 @@ In this synthetic sample, 30 observations fail an edge-only hybrid requirement. 
 
 [Walk through the numbers](REPORT.md) or [inspect the sample JSON](examples/report.json).
 
-## What the beta does
+## What QShield does
 
 - Checks runtime support for ML-KEM-768 (`doctor`) and inventories selected cryptographic calls in JavaScript and TypeScript (`audit`).
-- Supports monitoring in selected Next.js 16 and Express 5 layouts (`init` / `eject`).
+- Supports monitoring in selected Next.js 15/16, Express 4/5, Fastify 4/5, Hono 4, and Cloudflare Worker layouts (`init` / `eject`).
 - Simulates policy decisions offline (`simulate` / `rehearse`). The effective action remains `observe`.
 
 QShield does not change TLS settings or block traffic. Runtime capability alone cannot establish which group a connection negotiated.
